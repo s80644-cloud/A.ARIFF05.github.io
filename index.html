@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Bento Landing Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Reset and Global Styles */
+        :root {
+            /* Color Palette */
+            --color-white: #ffffff;
+            --color-light-grey: #f4f7f9;
+            --color-medium-grey: #e9ecf0;
+            --color-dark-text: #2c3e50;
+            --color-subtle-accent: #004c99; /* Deep Ocean Blue Accent */
+            --color-card-bg: var(--color-white);
+
+            /* Typography */
+            --font-primary: 'Inter', sans-serif;
+            --font-size-base: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            color: var(--color-dark-text);
+            background-color: var(--color-light-grey);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        /* --- Bento Grid Layout --- */
+
+        .bento-grid {
+            display: grid;
+            gap: 15px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 10px;
+            grid-template-columns: repeat(4, 1fr); /* 4 columns on desktop */
+            grid-template-rows: auto;
+        }
+
+        .bento-card {
+            background-color: var(--color-card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid var(--color-medium-grey);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .bento-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Card-specific Grid Placement (Desktop) */
+
+        /* Card 1 (Profile): Large box (2x2) */
+        .card-profile {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        /* Card 2 (Location): Small box (1x1) */
+        .card-location {
+            grid-column: span 1;
+            grid-row: span 1;
+        }
+
+        /* Card 3 (Tech Stack): Medium box (1x2) */
+        .card-tech-stack {
+            grid-column: span 1;
+            grid-row: span 2;
+        }
+
+        /* Card 4 (Case Study): Medium box (1x1) */
+        .card-case-study {
+            grid-column: span 1;
+            grid-row: span 1;
+        }
+        
+        /* Card 5 (Hobby): Small box (1x1) */
+        .card-hobby {
+            grid-column: span 1;
+            grid-row: span 1;
+        }
+        
+        /* Card 6 (Playlist): Wide box (4x1) - Fills the bottom row */
+        .card-playlist {
+            grid-column: 1 / -1; 
+            min-height: 80px;
+        }
+
+        /* --- Card Content Styling --- */
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            border-bottom: 2px solid var(--color-medium-grey);
+            padding-bottom: 5px;
+        }
+
+        .card-content {
+            font-size: 0.9rem;
+            color: #6c7a89;
+        }
+
+        /* Profile Card Specifics */
+        .profile-name {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-dark-text);
+            margin-bottom: 5px;
+        }
+
+        .profile-details {
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: var(--color-subtle-accent);
+            margin-bottom: 5px;
+        }
+
+        .profile-tagline {
+            font-style: italic;
+            font-size: 0.9rem;
+            color: #5a6b7d;
+            margin-bottom: 15px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            margin-right: 15px;
+            color: var(--color-dark-text);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .social-links a:hover {
+            color: var(--color-subtle-accent);
+        }
+
+        /* Location Card Specifics */
+        .location-time {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-dark-text);
+            text-align: center;
+        }
+
+        .location-campus {
+            font-size: 1rem;
+            text-align: center;
+            color: #6c7a89;
+        }
+
+        /* Tech Stack/Subjects List */
+        .subjects-list {
+            list-style: none;
+            padding: 0;
+        }
+        .subjects-list li {
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--color-medium-grey);
+            font-weight: 400;
+            display: flex;
+            align-items: center;
+        }
+        .subjects-list li:last-child {
+            border-bottom: none;
+        }
+        .subjects-list li::before {
+            content: '•';
+            color: var(--color-subtle-accent);
+            font-weight: bold;
+            display: inline-block; 
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        /* Playlist Card */
+        .playlist-placeholder {
+            text-align: center;
+            padding: 10px;
+            background-color: var(--color-light-grey);
+            border-radius: 8px;
+            color: var(--color-dark-text);
+            font-style: italic;
+        }
+
+        /* --- Responsiveness (Mobile First) --- */
+
+        @media (max-width: 768px) {
+            .bento-grid {
+                grid-template-columns: 1fr; /* Single column on mobile */
+                gap: 10px;
+            }
+
+            /* On mobile, all cards stack vertically and take full width */
+            .card-profile,
+            .card-location,
+            .card-tech-stack,
+            .card-case-study,
+            .card-hobby,
+            .card-playlist {
+                grid-column: 1 / -1;
+                grid-row: auto; 
+            }
+            
+            .bento-card {
+                min-height: 100px; 
+            }
+            
+            .card-profile {
+                min-height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bento-grid">
+        
+        <div class="bento-card card-profile">
+            <div>
+                <div class="profile-name">Abdullah Ariff Bin Suhaimi</div>
+                <div class="profile-details">B.Sc. Agrotechnology Science (Year 4)</div>
+                <div class="profile-tagline">'Innovating Agriculture Through Science & Technology'</div>
+                <div class="card-content">
+                    <p>Dedicated final-year student focusing on sustainable farming methods and data-driven crop management.</p>
+                </div>
+            </div>
+            <div class="social-links">
+                <a href="#">LinkedIn</a>
+                <a href="#">GitHub</a>
+                <a href="#">UMT Portal</a>
+            </div>
+        </div>
+
+        <div class="bento-card card-location">
+            <div>
+                <div class="card-title">Location & Time</div>
+                <div class="location-time" id="current-time">10:41 AM</div>
+                <div class="location-campus">UMT, Kuala Nerus</div>
+                <script>
+                    document.getElementById('current-time').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                </script>
+            </div>
+        </div>
+
+        <div class="bento-card card-tech-stack">
+            <div>
+                <div class="card-title">Core Subjects</div>
+                <ul class="subjects-list">
+                    <li>Microbiology</li>
+                    <li>Soil Science</li>
+                    <li>Computer Science (Excel)</li>
+                    <li>Lab Analysis Techniques</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="bento-card card-case-study">
+            <div>
+                <div class="card-title">Recent Work</div>
+                <div class="card-content">
+                    <h3>Application of Agrotechnology in Improving Crop Productivity</h3>
+                    <p>Research project utilizing IoT sensors and predictive modeling to optimize nutrient delivery in vertical farming systems.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="bento-card card-hobby">
+            <div>
+                <div class="card-title">Campus Life & Hobby</div>
+                <div class="card-content">
+                    <p>Evening walks at **Pantai UMT** for relaxation and reflection. A perfect way to decompress after lab sessions.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bento-card card-playlist">
+            <div>
+                <div class="card-title">Study Playlist</div>
+                <div class="playlist-placeholder">
+                    [Placeholder: Embedded Music Player - Focus/Lo-Fi Beats]
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+</body>
+</html>
